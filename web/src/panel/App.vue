@@ -30,11 +30,18 @@ async function load() {
     offline.value = (error as ApiError).status !== 401
   }
 }
+/** Conversations report the number themselves. On other pages it is asked for here. */
+async function count() {
+  if (me.value && place.value.tab !== 'dialogs' && !document.hidden) {
+    waiting.value = await api<{ waiting: number }>('/conversations?filter=waiting').then((data) => data.waiting, () => waiting.value)
+  }
+}
+setInterval(count, 10_000)
 async function logout() {
   await api('/logout', {}).catch(() => {})
   me.value = null
 }
-onMounted(load)
+onMounted(() => load().then(count))
 </script>
 
 <template>

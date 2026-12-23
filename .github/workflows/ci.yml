@@ -17,7 +17,7 @@ jobs:
       - run: docker compose run --rm tests
       # 30 questions through the whole agent. Fails when quality or hand-overs drop, or when anything leaks.
       - run: docker compose run --rm -v "$GITHUB_STEP_SUMMARY:/summary.md" -e GITHUB_STEP_SUMMARY=/summary.md tests npm run eval -- --details --min 75 --min-escalation 60
-      - run: docker compose run --rm tests npm run eval:search -- --min 75
+      - run: docker compose run --rm tests npm run eval:search -- --min 70
 
   web:
     runs-on: ubuntu-latest

@@ -42,7 +42,7 @@ const seconds = (ms: number) => (ms / 1000).toLocaleString(lang.value, { maximum
         </section>
         <section>
           <h2>{{ t.gaps }}</h2>
-          <p class="muted">{{ t.gapsHint }}</p>
+          <p class="muted">{{ stats.gaps.length ? t.gapsHint : t.none }}</p>
           <ul class="gaps">
             <li v-for="gap in stats.gaps" :key="gap.id"><a :href="`#dialogs/${gap.id}`">{{ gap.question }}</a><time>{{ when(gap.at) }}</time></li>
           </ul>
