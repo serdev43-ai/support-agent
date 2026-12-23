@@ -39,3 +39,9 @@ export const REASON_NAMES: Record<Reason, string> = {
   limit: 'вичерпано денний ліміт моделі',
   failed: 'агент не зміг відповісти',
 }
+
+export const STATUS_NOTICES: Record<'operator' | 'bot' | 'closed', Record<Lang, string>> = {
+  operator: { uk: 'До розмови приєднався оператор.', en: 'A person from our team has joined the chat.' },
+  bot: { uk: 'Вам знову відповідає автоматичний помічник.', en: 'The automatic assistant is answering again.' },
+  closed: { uk: 'Розмову завершено. Якщо буде ще питання, просто напишіть.', en: 'The chat is closed. If you have another question, just write.' },
+}
