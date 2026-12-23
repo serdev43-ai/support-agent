@@ -23,7 +23,12 @@ type Found = Omit<Hit, 'url' | 'score'> & { url: string | null; anchor: string; 
 /** Cosine of this model is between about 0.76 and 0.92 even for unrelated texts, so it is stretched to 0..1. */
 const stretch = (cosine: number) => Math.min(1, Math.max(0, (cosine - 0.76) / 0.14))
 
-export async function search(query: string, lang: Lang, limit = 4): Promise<Hit[]> {
+/** Punctuation, capital letters, order numbers and emails say nothing about the topic but move the vector. */
+const topic = (query: string) =>
+  query.toLowerCase().replace(/\S+@\S+|\bsv-?\s?\d+/g, ' ').replace(/[?!.…]+(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim()
+
+export async function search(question: string, lang: Lang, limit = 4): Promise<Hit[]> {
+  const query = topic(question)
   const words = terms(query)
   const vector = toVector(await embed('query', query))
   const scope = `NOT c.quarantined AND (d.lang = $2 OR NOT EXISTS (SELECT 1 FROM documents WHERE lang = $2))`

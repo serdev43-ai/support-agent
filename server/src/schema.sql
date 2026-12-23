@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS conversations (
   escalated_at timestamptz,
   -- Queue of the agent: a customer message that has no answer yet.
   needs_reply boolean NOT NULL DEFAULT false,
+  -- Customer messages up to this one are answered. A message can arrive while the agent is writing.
+  answered_id bigint NOT NULL DEFAULT 0,
   attempts int NOT NULL DEFAULT 0,
   locked_until timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
