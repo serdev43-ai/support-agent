@@ -1,0 +1,38 @@
+{
+  "name": "support-agent-server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "lint": "eslint src test eval && tsc",
+    "eval": "node eval/run.ts",
+    "eval:search": "node eval/search.ts",
+    "test": "node --test --test-concurrency=4 'test/*.test.ts'"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fastify/cookie": "^11.1.6",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^10.1.10",
+    "@fastify/rate-limit": "^11.3.1",
+    "@huggingface/tokenizers": "^0.3.0",
+    "fastify": "^5.12.10",
+    "grammy": "^1.48.0",
+    "node-html-parser": "^9.0.23",
+    "onnxruntime-node": "^1.31.1",
+    "pg": "^8.23.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
