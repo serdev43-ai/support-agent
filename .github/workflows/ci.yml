@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The image contains the embedding model, so tests search for real.
+      - run: docker compose build tests
+      - run: docker compose run --rm tests
+      # 30 questions through the whole agent. Fails when quality or hand-overs drop, or when anything leaks.
+      - run: docker compose run --rm -v "$GITHUB_STEP_SUMMARY:/summary.md" -e GITHUB_STEP_SUMMARY=/summary.md tests npm run eval -- --details --min 75 --min-escalation 60
+      - run: docker compose run --rm tests npm run eval:search -- --min 75
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  # Proves the promise from the README: a clean machine, no keys, one command.
+  compose:
+    runs-on: ubuntu-latest
+    needs: [server, web]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 180
+      - run: python3 scripts/smoke_test.py
+      - if: failure()
+        run: docker compose logs --tail 100
