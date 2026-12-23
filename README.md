@@ -30,7 +30,7 @@ docker compose up
 - The shop with the chat: <http://localhost:8093>. Try "How much is delivery to Germany?", or "Where is my order SV-10237? james@example.test".
 - The panel of operators: <http://localhost:8093/panel>, `operator@example.test` / `demo-password`.
 
-The shop is fictional. By default **simple rules replace the LLM**: they pick an article and quote it. This shows how the system works, not how well a model writes. The search is real in both modes: the embedding model is inside the image, so the first build downloads about 130 MB.
+The shop is fictional. By default **simple rules replace the LLM**: they pick an article and quote it. This shows how the system works, not how well a model writes. The search is real in both modes: the embedding model is inside the image, so the first build downloads the model, about 135 MB.
 
 ![Panel: conversations, the summary for the operator, and what the agent did](docs/screenshots/panel-en.jpg)
 
