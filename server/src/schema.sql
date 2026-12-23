@@ -51,6 +51,17 @@ CREATE TABLE IF NOT EXISTS conversations (
 );
 CREATE INDEX IF NOT EXISTS conversations_queue ON conversations (updated_at) WHERE needs_reply;
 
+-- Every hand-over to a person. The conversation itself keeps only the latest one.
+CREATE TABLE IF NOT EXISTS escalations (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  conversation_id uuid NOT NULL REFERENCES conversations ON DELETE CASCADE,
+  reason text NOT NULL,
+  -- The last words of the customer before it.
+  question text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS escalations_created ON escalations (created_at);
+
 CREATE TABLE IF NOT EXISTS messages (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   conversation_id uuid NOT NULL REFERENCES conversations ON DELETE CASCADE,

@@ -156,7 +156,7 @@ export async function operatorRoutes(app: FastifyInstance) {
       row<Record<string, number>>(
         `SELECT
            (SELECT count(*) FROM conversations WHERE ${month}) AS conversations,
-           (SELECT count(*) FROM conversations WHERE ${month} AND escalated_at IS NOT NULL) AS escalated,
+           (SELECT count(*) FROM conversations c WHERE ${month} AND EXISTS (SELECT 1 FROM escalations WHERE conversation_id = c.id)) AS escalated,
            (SELECT count(*) FROM messages WHERE ${month} AND role = 'agent') AS answers,
            (SELECT count(*) FROM messages WHERE ${month} AND role = 'agent' AND sources <> '[]') AS sourced,
            (SELECT count(*) FROM messages WHERE ${month} AND rating = 1) AS good,
@@ -164,12 +164,10 @@ export async function operatorRoutes(app: FastifyInstance) {
            (SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY duration_ms) FROM runs WHERE ${month}) AS median_ms,
            (SELECT coalesce(sum(input_tokens + output_tokens), 0) FROM runs WHERE created_at > date_trunc('day', now())) AS tokens_today`,
       ),
-      rows(`SELECT outcome AS reason, count(*) AS count FROM runs WHERE ${month} AND outcome <> 'answered' GROUP BY 1 ORDER BY 2 DESC`),
+      rows(`SELECT reason, count(*) AS count FROM escalations WHERE ${month} GROUP BY 1 ORDER BY 2 DESC, 1`),
       // Questions without an answer: what to add to the knowledge base next.
       rows(
-        `SELECT c.id, c.escalated_at AS at, (SELECT text FROM messages m WHERE m.conversation_id = c.id AND m.role = 'customer' AND m.created_at <= c.escalated_at
-           ORDER BY m.id DESC LIMIT 1) AS question
-         FROM conversations c WHERE c.escalation_reason = 'no_answer' AND c.escalated_at > now() - interval '30 days' ORDER BY c.escalated_at DESC LIMIT 20`,
+        `SELECT conversation_id AS id, created_at AS at, question FROM escalations WHERE ${month} AND reason = 'no_answer' ORDER BY created_at DESC LIMIT 20`,
       ),
     ])
     return { ...totals!, reasons, gaps }

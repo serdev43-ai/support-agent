@@ -70,7 +70,7 @@ export async function seedConversations() {
        escalated_at = CASE WHEN escalated_at IS NOT NULL THEN (SELECT max(created_at) FROM messages WHERE conversation_id = $1 AND role = 'notice') END WHERE id = $1`,
       [id, hoursAgo],
     )
-    for (const table of ['runs', 'tool_calls', 'tickets']) {
+    for (const table of ['runs', 'tool_calls', 'tickets', 'escalations']) {
       await rows(`UPDATE ${table} SET created_at = now() - make_interval(hours => $2) WHERE conversation_id = $1`, [id, hoursAgo])
     }
   }

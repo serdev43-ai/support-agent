@@ -84,6 +84,12 @@ export async function escalate(db: Db, id: string, lang: Lang, reason: Reason, s
     [id, reason, summary],
     db,
   )
+  await rows(
+    `INSERT INTO escalations (conversation_id, reason, question)
+     SELECT $1, $2, coalesce((SELECT text FROM messages WHERE conversation_id = $1 AND role = 'customer' ORDER BY id DESC LIMIT 1), '')`,
+    [id, reason],
+    db,
+  )
   await addMessage(db, id, 'notice', handoffNotice(lang, reason))
 }
 
