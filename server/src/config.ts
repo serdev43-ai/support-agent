@@ -11,6 +11,8 @@ export const config = {
   modelDir: env.EMBEDDINGS_DIR || '/model',
   kbDir: env.KB_DIR || '/kb',
   port: number('PORT', 8000),
+  // web: only HTTP, may run in several copies. worker: the queue and Telegram, exactly one copy. all: both.
+  role: env.ROLE || 'all',
   demo: (env.DEMO_MODE || 'true') === 'true',
   publicUrl: (env.PUBLIC_URL || 'http://localhost:8093').replace(/\/$/, ''),
   operatorEmail: env.OPERATOR_EMAIL || 'operator@example.test',
@@ -31,5 +33,6 @@ export const config = {
   telegramApi: env.TELEGRAM_API_URL || 'https://api.telegram.org',
 }
 
+if (!['all', 'web', 'worker'].includes(config.role)) throw new Error('ROLE must be "all", "web" or "worker"')
 if (!['mock', 'claude'].includes(config.llm.driver)) throw new Error('LLM_DRIVER must be "mock" or "claude"')
 if (config.llm.driver === 'claude' && !config.llm.apiKey) throw new Error('LLM_DRIVER=claude needs ANTHROPIC_API_KEY')

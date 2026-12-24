@@ -18,6 +18,7 @@ x-server: &server
     TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
     WIDGET_ORIGINS: ${WIDGET_ORIGINS:-}
     KB_IMPORT_HOSTS: ${KB_IMPORT_HOSTS:-}
+    ROLE: ${ROLE:-all}
 
 services:
   # One-shot: database schema, operator, demo documents and conversations.
