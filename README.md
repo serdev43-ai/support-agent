@@ -4,6 +4,8 @@
 
 Answers customers on the website and in Telegram from the articles of the company, always with a link to the source. Checks order status and creates tickets. When there is no source, or the customer is unhappy, it hands the conversation to a person with a short summary.
 
+**[Live demo](https://serdev43-ai.github.io/support-agent/)**: in your browser, no installation. There are two pages, [the shop with the chat](https://serdev43-ai.github.io/support-agent/) and [the operator panel](https://serdev43-ai.github.io/support-agent/panel.html). The real server code and PostgreSQL run inside the page. The free rules answer, not Claude, and the search uses words and a list of synonyms instead of the embedding model, so it understands less. The list was written with the test questions in view, so the demo is not a measure of quality.
+
 ![The chat on a demo shop: an answer with a source and an order status](docs/screenshots/widget-en.jpg)
 
 ## The problem

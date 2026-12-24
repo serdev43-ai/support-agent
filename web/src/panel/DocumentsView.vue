@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { api, type ApiError, type Document } from './api'
+import { helpPage } from '../shared/links'
 import { t } from './i18n'
 
 type Added = { title: string; chunks: number; quarantined: number; changed: boolean }
@@ -68,7 +69,7 @@ onMounted(() => run(async () => {}))
     <ul class="rows">
       <li v-for="item in documents" :key="item.id">
         <div>
-          <strong><a :href="item.url ?? `/help/${item.slug}`" target="_blank" rel="noopener">{{ item.title }}</a></strong>
+          <strong><a :href="item.url ?? helpPage(item.slug)" target="_blank" rel="noopener">{{ item.title }}</a></strong>
           <small>{{ item.kind.toUpperCase() }}, {{ item.lang === 'uk' ? 'українська' : 'English' }}, {{ item.chunks }} {{ t.sections }}</small>
           <div v-for="part in item.quarantined" :key="part.id" class="held">
             <strong>{{ t.held }}</strong>

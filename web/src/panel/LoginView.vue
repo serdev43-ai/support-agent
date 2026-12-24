@@ -4,11 +4,13 @@ import { api, ApiError } from './api'
 import { lang, t } from './i18n'
 
 const emit = defineEmits<{ done: [] }>()
-const email = ref('')
-const password = ref('')
+// The demo in the browser has nothing to protect, see demo/.
+const demo = import.meta.env.MODE === 'demo'
+const email = ref(demo ? 'operator@example.test' : '')
+const password = ref(demo ? 'demo-password' : '')
 const error = ref<'wrong' | 'tooMany' | 'failed'>()
 const busy = ref(false)
-const local = ['localhost', '127.0.0.1'].includes(location.hostname)
+const local = demo || ['localhost', '127.0.0.1'].includes(location.hostname)
 
 async function submit() {
   busy.value = true

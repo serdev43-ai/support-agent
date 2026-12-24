@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { helpPage, HOME } from '../shared/links'
 import type { Lang } from '../shared/types'
 
 type Page = { title: string; lang: Lang; sections: { anchor: string; heading: string; content: string }[] }
@@ -20,7 +21,7 @@ const TEXTS = {
   },
 } as const
 
-const slug = decodeURIComponent(/^\/help\/([^/]+)/.exec(location.pathname)?.[1] ?? '')
+const slug = decodeURIComponent(/^help\/([^/]+)/.exec(location.pathname.slice(HOME.length))?.[1] ?? '')
 const stored = () => {
   try {
     return localStorage.getItem('lang')
@@ -53,7 +54,7 @@ function swap() {
   }
   // The same article exists in both languages.
   const twin = slug && articles.value.find((item) => item.slug === slug.replace(/-(uk|en)$/, `-${lang.value}`))
-  if (twin) location.href = `/help/${twin.slug}`
+  if (twin) location.href = helpPage(twin.slug)
 }
 watch(lang, () => (document.documentElement.lang = lang.value), { immediate: true })
 
@@ -83,23 +84,23 @@ addEventListener('hashchange', () => (target.value = location.hash.slice(1)))
 <template>
   <p class="demo">{{ t.demo }}</p>
   <header class="top">
-    <a href="/" class="logo"><img src="/favicon.svg" alt="" width="32" height="32" />Svitlyk</a>
+    <a :href="HOME" class="logo"><img src="/favicon.svg" alt="" width="32" height="32" />Svitlyk</a>
     <nav>
-      <a :href="slug ? '/#help' : '#help'">{{ t.help }}</a>
+      <a :href="slug ? `${HOME}#help` : '#help'">{{ t.help }}</a>
       <button type="button" @click="swap">{{ t.other }}</button>
     </nav>
   </header>
 
   <main v-if="slug" class="article">
     <template v-if="page">
-      <a href="/#help">{{ t.all }}</a>
+      <a :href="`${HOME}#help`">{{ t.all }}</a>
       <h1>{{ page.title }}</h1>
       <section v-for="section in page.sections" :id="section.anchor" :key="section.anchor" :class="{ target: section.anchor === target }">
         <h2 v-if="section.heading !== page.title">{{ section.heading }}</h2>
         <p v-for="(block, index) in section.content.split('\n\n')" :key="index">{{ block }}</p>
       </section>
     </template>
-    <p v-else-if="missing">{{ t.missing }} <a href="/">{{ t.back }}</a></p>
+    <p v-else-if="missing">{{ t.missing }} <a :href="HOME">{{ t.back }}</a></p>
   </main>
 
   <main v-else>
@@ -128,7 +129,7 @@ addEventListener('hashchange', () => (target.value = location.hash.slice(1)))
     <section id="help" class="block">
       <h2>{{ t.articles }}</h2>
       <ul class="articles">
-        <li v-for="item in own" :key="item.slug"><a :href="`/help/${item.slug}`">{{ item.title }}</a></li>
+        <li v-for="item in own" :key="item.slug"><a :href="helpPage(item.slug)">{{ item.title }}</a></li>
       </ul>
     </section>
   </main>
