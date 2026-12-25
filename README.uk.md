@@ -1,5 +1,7 @@
 # Support Agent
 
+[![CI](https://github.com/serdev43-ai/support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/serdev43-ai/support-agent/actions/workflows/ci.yml)
+
 [In English](README.md)
 
 Відповідає клієнтам на сайті й у Telegram за статтями компанії та завжди дає посилання на джерело. Перевіряє статус замовлення й створює звернення. Коли джерела немає або клієнт незадоволений, передає розмову людині з коротким підсумком.
@@ -112,7 +114,7 @@ CI падає, якщо знижується якість чи частка пр
 
 Скопіюйте `.env.example` у `.env`, заповніть потрібне й знову виконайте `docker compose up -d`.
 
-- **Claude:** `LLM_DRIVER=claude` та `ANTHROPIC_API_KEY`. Типова модель — `claude-opus-5-6`. Вона вимагає зберігання даних на боці Anthropic протягом 30 днів; якщо це не підходить, вкажіть іншу в `ANTHROPIC_MODEL`. До API надсилаються розмови та знайдені статті.
+- **Claude:** `LLM_DRIVER=claude` та `ANTHROPIC_API_KEY`. Типова модель — `claude-haiku-5-5`: дешева й швидка, створена для класифікації та витягування даних. Іншу модель можна вказати в `ANTHROPIC_MODEL`. До API надсилаються розмови та знайдені статті.
 - **Telegram:** створіть бота через @BotFather і вкажіть `TELEGRAM_BOT_TOKEN`. Публічна адреса не потрібна. Бот працює лише в приватних чатах.
 - **Ваш сайт:** додайте його адресу до `WIDGET_ORIGINS` і один рядок на сторінку:
 

@@ -1,5 +1,7 @@
 # Support Agent
 
+[![CI](https://github.com/serdev43-ai/support-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/serdev43-ai/support-agent/actions/workflows/ci.yml)
+
 [Українською](README.uk.md)
 
 Answers customers on the website and in Telegram from the articles of the company, always with a link to the source. Checks order status and creates tickets. When there is no source, or the customer is unhappy, it hands the conversation to a person with a short summary.
@@ -112,7 +114,7 @@ The **Numbers** page shows the same for live work: hand-overs and their reasons,
 
 Copy `.env.example` to `.env`, fill in what you need and run `docker compose up -d` again.
 
-- **Claude:** `LLM_DRIVER=claude` and `ANTHROPIC_API_KEY`. The default model is `claude-opus-5-6`. It requires 30-day data retention on the Anthropic side, so set another model in `ANTHROPIC_MODEL` if that does not suit you. Conversations and found articles are sent to the API.
+- **Claude:** `LLM_DRIVER=claude` and `ANTHROPIC_API_KEY`. The default model is `claude-haiku-5-5`, a cheap and fast model made for classification and extraction. Set another model in `ANTHROPIC_MODEL` if you need one. Conversations and found articles are sent to the API.
 - **Telegram:** create a bot with @BotFather and set `TELEGRAM_BOT_TOKEN`. No public address is needed. The bot works in private chats only.
 - **Your website:** add its address to `WIDGET_ORIGINS` and put one line on the page:
 
