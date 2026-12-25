@@ -25,7 +25,7 @@ export const config = {
   llm: {
     driver: env.LLM_DRIVER || 'mock',
     apiKey: env.ANTHROPIC_API_KEY || '',
-    model: env.ANTHROPIC_MODEL || 'claude-opus-5-6',
+    model: env.ANTHROPIC_MODEL || 'claude-haiku-5-5',
     // Input and output tokens together. After that every question goes to a person until the next day.
     dailyTokens: number('LLM_DAILY_TOKENS', 2_000_000),
   },
